@@ -3,7 +3,7 @@ title: "M5Stack StopWatchとBedrock AgentCoreでトレーニングコーチデ�
 emoji: "🏋"
 type: "tech"
 topics: ["m5stack", "aws", "bedrock", "agentcore", "strandsagents"]
-published: false
+published: true
 ---
 
 # はじめに
@@ -18,15 +18,20 @@ https://zenn.dev/yokomachi/articles/202611_m5-stopwatch-avatar
 トレーニングメニューを考えるエージェントはAmazon Bedrock AgentCoreにホストし、アプリケーションはStopWatchの上で動かしています。
 トレーニングごとのカウントができたり、音声入力（STT）でエージェントとメニューを組んだり、音声合成（TTS）で画面を見ていなくてもカウントを把握できたりと、StopWatchのハードウェアを活かした機能を入れてみました。
 
+
+
 というわけで早速デモです（音は出ません）。
 「上半身と体幹を鍛えましょう」と提案されましたが、今回はデモ用に腕立てとスクワット、エアロバイクでメニューを組んでもらいました。
-<!-- 動画かGIF -->
+
+https://youtu.be/dsR4HmTKVQU
+
+
 
 リポジトリも公開しているのでよければ使ってください。
 https://github.com/n-yokomachi/m5-healthwatch
 
 
-# できること
+# 機能紹介
 
 ## 音声入力で今日のメニューを決める
 
