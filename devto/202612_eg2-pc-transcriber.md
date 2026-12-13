@@ -31,7 +31,7 @@ I also made a demo video.
 On the left is an English video playing on the Mac, and on the right is the Even G2 simulator.
 It's just a prototype, so there's nothing flashy feature-wise, but the basics work: showing Japanese transcriptions, and showing English source text along with its translation.
 
-[https://youtu.be/XuopvhMo5sM](https://youtu.be/XuopvhMo5sM)
+https://youtu.be/XuopvhMo5sM
 
 Note: The scenes with the glasses on were made by compositing a background and captions onto a photo taken from inside the G2.
 
