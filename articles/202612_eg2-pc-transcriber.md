@@ -3,40 +3,43 @@ title: "Macで流れる音声をEven G2の字幕にするアプリを作った"
 emoji: "🕶"
 type: "tech"
 topics: ["EvenG2", "smartglass", "swift", "個人開発"]
-published: false
+published: true
 ---
-
 # はじめに
 
 この記事はKDDIアジャイル開発センター Advent Calendar 2026の14日目の記事です。
-https://qiita.com/advent-calendar/2026/kag
+[https://qiita.com/advent-calendar/2026/kag](https://qiita.com/advent-calendar/2026/kag)
 
 以前スマートグラス「Even G2」の実機レビューやアプリ開発の記事を投稿しました。
-https://zenn.dev/yokomachi/articles/202606_eveng2_app
+[https://zenn.dev/yokomachi/articles/202606_eveng2_app](https://zenn.dev/yokomachi/articles/202606_eveng2_app)
 
-Even G2には普段スマホの通知確認だとか、打ち合わせの際の会話サポートや英語発表の翻訳サポート、さらには発表のプロンプターなどの用途で活躍してもらっていますが、日常的に使う上で一つだけ致命的な課題がありました。
+Even G2には普段スマホの通知確認とか、打ち合わせの際の会話サポートや英語発表の翻訳サポート、さらには発表のプロンプターなどの用途で活躍してもらっていますが、日常的に使う上で一つだけ致命的な課題がありました。
+
 それが「会話・翻訳サポート機能がグラスの音声入力じゃないといけないこと」！！！
-自分は基本リモートワークですし、仕事でなくとも普段から家に引きこもって一日16時間はPCの前でイヤホンしている人間なのです。
-オフラインで人と会話する機会よりも圧倒的にオンラインミーティングだとかアマプラで映画見ている時間の方が長いのです。
+
+自分は基本リモートワークですし、仕事でなくとも普段から家に引きこもって一日16時間はPCの前でイヤホンしている人間なのです。  
+オフラインで人と会話する機会よりも圧倒的にオンラインミーティングだとかゲームだとか映画見ている時間の方が長いのです。  
 で、そういったPC上の音声を文字起こししたり翻訳してグラスに表示するっていうのがEven G2の標準機能としてはなかったので今回自作することにしました。
 
 # リポジトリ・デモ
 
 リポジトリは公開しているのでよければご覧ください。
+
 https://github.com/n-yokomachi/eg2-pc-transcriber
 
 また、デモとして動画を作ってみました。
 左がMacで再生している英語の動画、右がEven G2のシミュレーターです。
 あくまで試作なので機能的に目立つところはありませんが、日本語の文字起こし表示、英語の原文・翻訳文の表示という基本的なことはできるようになっています。
 
-https://x.com/_cityside/status/2126671721688408461
+https://youtu.be/WdKj-kUoITo
 
 ※グラスを掛けている場面は、G2の内側から撮った写真に背景と字幕を合成しています。
+
+
 ※動画の中で再生している英語の動画は、Wikimedia Commonsで公開されているNASAの[How Are We Made of Star Stuff - We Asked a NASA Expert](https://commons.wikimedia.org/wiki/File:How_Are_We_Made_of_Star_Stuff_-_We_Asked_a_NASA_Expert_(Horizontal).webm)（パブリックドメイン）です。。
 
 （写真で実機も撮ったけど、全然わかんないっすねこれ…実機のいい感じが写真で全然伝わらないというもどかしさ…）
 ![](/images/202612_eg2-pc-transcriber/g2.jpg)
-
 
 # PC上の音声を取り込んでSTT・翻訳
 
@@ -73,18 +76,24 @@ flowchart LR
   App -->|タップで一時停止<br/>言語と表示の切り替え| Serve
 ```
 
-| 項目 | 用途 |
-| --- | --- |
-| Swift / SwiftUI（macOS 26） | 音声の取り込みから文字起こし、翻訳、送信までを担当する常駐アプリ |
-| Core Audio tap | Macで流れる音声の取り込み |
-| SpeechAnalyzer（SpeechTranscriber） | 文字起こし |
-| Translationフレームワーク | 翻訳 |
-| Network.framework | WebSocketサーバー |
-| Tailscale（tailscale serve） | スマホ・Mac間の接続 |
-| Even Hub SDK（Vite + TypeScript） | Even G2用アプリ |
+
+| 項目                                | 用途                               |
+| --------------------------------- | -------------------------------- |
+| Swift / SwiftUI（macOS 26）         | 音声の取り込みから文字起こし、翻訳、送信までを担当する常駐アプリ |
+| Core Audio tap                    | Macで流れる音声の取り込み                   |
+| SpeechAnalyzer（SpeechTranscriber） | 文字起こし                            |
+| Translationフレームワーク                | 翻訳                               |
+| Network.framework                 | WebSocketサーバー                    |
+| Tailscale（tailscale serve）        | スマホ・Mac間の接続                      |
+| Even Hub SDK（Vite + TypeScript）   | Even G2用アプリ                      |
+
 
 # おしまい
 
 ということでPC上の音声をEven G2に文字表示するアプリを作ってみた話でした！
+
+
 Even G2は日々アップデートが入っており、EvenAIの使い勝手が向上したり、ターミナルモードを標準メニューから使えるようになったりと、どんどん開発者的にも使いやすくなってプロダクトとしてめっちゃ好きです！
+
+
 今後も公式のアップデートを楽しみにしつつ、自分用のアプリ開発も色々考えていきたいところですね。
