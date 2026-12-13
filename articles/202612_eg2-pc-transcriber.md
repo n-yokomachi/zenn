@@ -1,5 +1,5 @@
 ---
-title: "無ければ作ろう、Macの音声をEven G2に字幕表示するアプリ（翻訳機能付）"
+title: "無ければ作ろう！ Macの音声をEven G2に字幕表示するアプリ（翻訳機能付）"
 emoji: "🕶"
 type: "tech"
 topics: ["EvenG2", "smartglass", "swift", "個人開発"]
