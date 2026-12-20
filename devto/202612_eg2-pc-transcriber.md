@@ -57,23 +57,7 @@ On screen, the transcription streams in as it's recognized, and each completed s
 Audio capture, transcription, and translation all happen on the PC.
 The captions generated on the PC are sent over WebSocket to the Even Hub app on the phone, which then displays them on the glasses over BLE.
 
-```mermaid
-flowchart LR
-  subgraph Mac["Mac (G2 Captions.app)"]
-    Tap["Core Audio tap<br/>(audio capture)"]
-    STT["SpeechAnalyzer<br/>(transcription)"]
-    TR["Translation<br/>(translation)"]
-    WS["WebSocket server<br/>(127.0.0.1)"]
-    Tap --> STT --> TR --> WS
-  end
-  Serve["tailscale serve<br/>(HTTPS / WSS)"]
-  subgraph Phone["Phone (Even app)"]
-    App["Even Hub app<br/>(WebView)"]
-  end
-  G2["Even G2"]
-  WS --> Serve -->|wss| App -->|BLE| G2
-  App -->|Tap to pause<br/>Switch language and display| Serve
-```
+![](/images/202612_eg2-pc-transcriber/architecture_en.png)
 
 | Component | Purpose |
 | --- | --- |
